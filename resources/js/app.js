@@ -202,6 +202,28 @@ function initHeroSlider() {
     hero.addEventListener('mouseenter', stop);
     hero.addEventListener('mouseleave', start);
 
+    // Touch swipe — arrows are hidden on mobile, so swiping is the
+    // primary slide navigation on touch devices
+    let touchX = null;
+    let touchY = null;
+    hero.addEventListener('touchstart', (e) => {
+        touchX = e.touches[0].clientX;
+        touchY = e.touches[0].clientY;
+    }, { passive: true });
+    hero.addEventListener('touchend', (e) => {
+        if (touchX === null) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        const dy = e.changedTouches[0].clientY - touchY;
+        touchX = null;
+        touchY = null;
+        // Horizontal swipes only, and decisive enough not to fight scrolling
+        if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return;
+        activate(dx < 0
+            ? (current + 1) % slides.length
+            : (current - 1 + slides.length) % slides.length);
+        start();
+    }, { passive: true });
+
     activate(0);
     start();
 
