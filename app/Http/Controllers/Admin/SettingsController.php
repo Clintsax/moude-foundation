@@ -13,7 +13,12 @@ class SettingsController extends Controller
     public const GROUPS = [
         'general' => [
             'site_name', 'site_tagline', 'contact_email', 'contact_phone', 'contact_address',
-            'social_facebook', 'social_instagram', 'social_twitter', 'social_youtube',
+            'office_nigeria', 'office_us',
+            'social_facebook', 'social_instagram', 'social_linkedin', 'social_youtube',
+        ],
+        'impact' => [
+            'stat_people_supported', 'stat_students_assisted', 'stat_healthcare_beneficiaries',
+            'stat_families_reached', 'stat_communities_served',
         ],
         'donations' => [
             'bank_name', 'bank_account_name', 'bank_account_number', 'bank_currency', 'donate_intro', 'notify_email',

@@ -81,6 +81,15 @@
                                 </div>
                             </div>
 
+                            <div class="mt-4">
+                                <label class="block text-[11px] font-bold uppercase tracking-wider text-ink mb-1.5">I want to support</label>
+                                <select name="category" class="w-full bg-white border-2 border-transparent focus:border-brand rounded-xl px-4 py-2.5 text-sm outline-none transition-colors">
+                                    @foreach(['General Foundation Support', 'Support Healthcare', 'Support Education', 'Feed a Family', 'Humanitarian Relief'] as $cat)
+                                        <option value="{{ $cat }}">{{ $cat }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
                             <div class="flex flex-wrap gap-2 mt-3">
                                 @foreach([2500, 5000, 15000, 50000] as $chip)
                                     <button type="button" data-amount-chip="{{ $chip }}" class="bg-white hover:bg-brand-soft border border-cream-dark text-ink text-xs font-bold px-3.5 py-1.5 rounded-full transition-colors">₦{{ number_format($chip) }}</button>

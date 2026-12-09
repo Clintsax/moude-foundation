@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class DonationPledge extends Model
 {
-    protected $fillable = ['name', 'email', 'phone', 'amount', 'message', 'status'];
+    protected $fillable = ['name', 'email', 'phone', 'amount', 'category', 'message', 'status'];
 
     protected $casts = ['amount' => 'decimal:2'];
 

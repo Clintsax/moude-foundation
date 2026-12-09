@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
-@section('title', 'Donate — ' . $site->get('site_name', 'Michael Onuigweudeh Foundation'))
+@section('title', 'Donate — ' . $site->get('site_name', 'Michael Onuigweude Foundation'))
 
 @section('content')
 
 @include('partials.page-banner', [
     'title' => 'Donate',
-    'subtitle' => $site->get('donate_intro', 'Every gift, big or small, becomes meals, school supplies, and hope.'),
+    'subtitle' => $site->get('donate_intro', 'Your generosity can change a life — every contribution has the potential to make a meaningful difference.'),
     'image' => 'images/gallery/photo-15.jpg',
 ])
 
@@ -112,6 +112,18 @@
                         <div>
                             <label for="amount" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">Amount ({{ $site->get('bank_currency', 'NGN') }})</label>
                             <input type="number" id="amount" name="amount" value="{{ old('amount') }}" min="0" step="any" class="w-full bg-cream border-2 border-transparent focus:border-brand rounded-xl px-4 py-3.5 text-sm outline-none transition-colors" placeholder="e.g. 25000">
+                        </div>
+                    </div>
+
+                    <div class="mt-5">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">I want to support</label>
+                        <div class="flex flex-wrap gap-2">
+                            @foreach(['General Foundation Support', 'Support Healthcare', 'Support Education', 'Feed a Family', 'Humanitarian Relief'] as $cat)
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="category" value="{{ $cat }}" class="peer sr-only" {{ old('category', 'General Foundation Support') === $cat ? 'checked' : '' }}>
+                                    <span class="inline-block bg-cream peer-checked:bg-brand peer-checked:text-white text-ink text-xs font-bold px-4 py-2.5 rounded-full transition-colors border-2 border-transparent peer-checked:border-brand">{{ $cat }}</span>
+                                </label>
+                            @endforeach
                         </div>
                     </div>
 

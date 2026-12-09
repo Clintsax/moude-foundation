@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $site->get('site_name', 'Michael Onuigweudeh Foundation') . ' — Let Love Lead')
+@section('title', $site->get('site_name', 'Michael Onuigweude Foundation') . ' — Let Love Lead')
 
 @section('content')
 
@@ -76,19 +76,20 @@
 {{-- ═══════════ IMPACT STATS ═══════════ --}}
 <section class="relative z-20 -mt-16 pb-4">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6" data-reveal-group>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-5" data-reveal-group>
             @foreach([
-                ['500', '', 'Children Fed', 'M3 3h18v4H3V3zm1 6h16l-1.5 10.5a2 2 0 01-2 1.5h-9a2 2 0 01-2-1.5L4 9z'],
-                ['200', '', 'Backpacks Donated', 'M12 3L2 8l10 5 10-5-10-5zm-7 8.5V16c0 1.66 3.13 3 7 3s7-1.34 7-3v-4.5l-7 3.5-7-3.5z'],
-                ['50', '', 'Widows & Families Supported', 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'],
-                ['12', '', 'Community Outreaches', 'M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1.13a4 4 0 10-4-4m4 4a4 4 0 01-4-4m4 4v6'],
-            ] as [$num, $suffix, $label, $path])
+                [$site->get('stat_people_supported', '0'), 'People Supported', 'M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1.13a4 4 0 10-4-4m4 4a4 4 0 01-4-4m4 4v6'],
+                [$site->get('stat_students_assisted', '0'), 'Students Assisted', 'M12 3L2 8l10 5 10-5-10-5zm-7 8.5V16c0 1.66 3.13 3 7 3s7-1.34 7-3v-4.5l-7 3.5-7-3.5z'],
+                [$site->get('stat_healthcare_beneficiaries', '0'), 'Healthcare Beneficiaries', 'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z'],
+                [$site->get('stat_families_reached', '0'), 'Families Reached', 'M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3a1 1 0 001-1V10'],
+                [$site->get('stat_communities_served', '0'), 'Communities Served', 'M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z'],
+            ] as [$num, $label, $path])
                 <div class="bg-white rounded-3xl shadow-lift p-6 text-center hover:-translate-y-1.5 transition-transform duration-500" data-reveal="scale">
                     <div class="w-12 h-12 mx-auto rounded-2xl bg-brand-soft flex items-center justify-center mb-3">
                         <svg class="w-6 h-6 text-brand" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $path }}"/></svg>
                     </div>
-                    <div class="text-3xl lg:text-4xl font-extrabold text-ink"><span data-count="{{ $num }}">0</span><span class="text-brand">+</span></div>
-                    <div class="mt-1 text-[11px] font-bold uppercase tracking-wider text-ink-soft">{{ $label }}</div>
+                    <div class="text-2xl lg:text-3xl font-extrabold text-ink"><span data-count="{{ $num }}">0</span><span class="text-brand">+</span></div>
+                    <div class="mt-1 text-[10px] font-bold uppercase tracking-wider text-ink-soft">{{ $label }}</div>
                 </div>
             @endforeach
         </div>
@@ -120,19 +121,24 @@
 
         <div data-reveal="right">
             @include('partials.section-heading', [
-                'eyebrow' => 'Welcome to the Family',
-                'title' => 'Hands That Serve,',
-                'accent' => 'Hearts That Care',
+                'eyebrow' => 'Welcome to ' . $site->get('site_name', 'Michael Onuigweude Foundation Inc.'),
+                'title' => 'Every Human Being Deserves',
+                'accent' => 'a Dignified Life',
                 'center' => false,
             ])
-            <p class="text-ink-soft leading-relaxed -mt-8 lg:-mt-12">
-                The {{ $site->get('site_name', 'Michael Onuigweudeh Foundation') }} exists for one simple reason: no child in our reach should go hungry, no pupil should be turned away from learning, and no widow should feel forgotten. What began as one family's personal mission has grown into a movement of meals served, backpacks delivered, and dignity restored.
-            </p>
+            <div class="text-ink-soft leading-relaxed -mt-8 lg:-mt-12 space-y-4">
+                <p>
+                    We believe that every human being deserves an opportunity to live a healthy, dignified and meaningful life, regardless of their background or financial circumstances.
+                </p>
+                <p>
+                    Our foundation is committed to supporting vulnerable individuals, disadvantaged families and underserved communities through healthcare assistance, education, food and clothing support, and humanitarian relief.
+                </p>
+            </div>
             <ul class="mt-8 space-y-4">
                 @foreach([
-                    'Community-first — every outreach happens where the need lives',
-                    'Dignity always — we serve with love, never pity',
-                    'For the love of humanity — every gift reaches the hands it was meant for',
+                    'Driven by compassion, humanity and the belief that meaningful change begins when people come together',
+                    'Healthcare, education, food, clothing and humanitarian relief — dignity in every form',
+                    'Together, we can restore hope, create opportunities and build a brighter future',
                 ] as $point)
                     <li class="flex items-start gap-3">
                         <span class="shrink-0 w-6 h-6 rounded-full bg-brand-soft flex items-center justify-center mt-0.5">
@@ -142,10 +148,19 @@
                     </li>
                 @endforeach
             </ul>
-            <div class="mt-9 flex flex-wrap gap-4">
-                <a href="{{ route('about') }}" class="btn-sweep inline-flex items-center gap-2 bg-ink hover:bg-brand text-white text-sm font-bold uppercase tracking-wider px-7 py-3.5 rounded-full transition-colors">
-                    More About Us
+            <div class="mt-9 flex flex-wrap gap-3">
+                <a href="{{ route('about') }}" class="btn-sweep inline-flex items-center gap-2 bg-ink hover:bg-brand text-white text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-full transition-colors">
+                    Learn About Us
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+                <a href="{{ route('programs') }}" class="inline-flex items-center gap-2 border-2 border-ink/15 hover:border-brand text-ink hover:text-brand text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-full transition-colors">
+                    Our Programs
+                </a>
+                <a href="{{ route('get-involved') }}" class="inline-flex items-center gap-2 border-2 border-ink/15 hover:border-brand text-ink hover:text-brand text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-full transition-colors">
+                    Get Involved
+                </a>
+                <a href="{{ route('donate') }}" class="inline-flex items-center gap-2 bg-brand hover:bg-brand-dark text-white text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-full transition-colors shadow-warm">
+                    Support Our Mission
                 </a>
             </div>
         </div>
@@ -156,29 +171,35 @@
 <section class="py-20 lg:py-28 bg-white relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         @include('partials.section-heading', [
-            'eyebrow' => 'What We Do',
-            'title' => 'Three Ways We Show Up',
-            'accent' => 'for Our Community',
-            'subtext' => 'Every program is built around one belief: love is not a feeling, it is an action.',
+            'eyebrow' => 'Our Programs',
+            'title' => 'Four Pillars of',
+            'accent' => 'Humanitarian Service',
+            'subtext' => 'Healthcare, education, basic necessities and emergency relief — one shared vision of dignity for all.',
         ])
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8" data-reveal-group>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" data-reveal-group>
             @foreach([
                 [
-                    'Child Feeding & Nutrition',
-                    'Hot meals served with joy at community outreaches — because no child can learn, play, or grow on an empty stomach.',
-                    'M3 3h18v4H3V3zm1 6h16l-1.5 10.5a2 2 0 01-2 1.5h-9a2 2 0 01-2-1.5L4 9zm6 3v4m4-4v4',
+                    'Healthcare & Medical Assistance',
+                    'Medical assistance, community health outreach and support for those who cannot afford essential care.',
+                    'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z',
                     'photo-15.jpg',
                 ],
                 [
-                    'Education & School Support',
-                    'Backpacks, writing materials, and school essentials that send pupils into their classrooms standing tall.',
+                    'Education & Scholarships',
+                    'Scholarships for disadvantaged students, school materials and access to learning opportunities.',
                     'M12 3L2 8l10 5 10-5-10-5zm-7 8.5V16c0 1.66 3.13 3 7 3s7-1.34 7-3v-4.5l-7 3.5-7-3.5z',
                     'photo-02.jpg',
                 ],
                 [
-                    'Widows & Family Welfare',
-                    'Welfare packages and care for widows and families carrying more than any household should bear alone.',
+                    'Food & Clothing Assistance',
+                    'Food distribution, clothing donations and relief for low-income households and vulnerable children.',
+                    'M3 3h18v4H3V3zm1 6h16l-1.5 10.5a2 2 0 01-2 1.5h-9a2 2 0 01-2-1.5L4 9zm6 3v4m4-4v4',
+                    'photo-14.jpg',
+                ],
+                [
+                    'Humanitarian & Emergency Relief',
+                    'Emergency assistance for displaced populations, disaster-affected families and community recovery.',
                     'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z',
                     'photo-17.jpg',
                 ],
@@ -193,7 +214,7 @@
                         </div>
                         <h3 class="text-xl font-extrabold text-ink">{{ $title }}</h3>
                         <p class="mt-3 text-sm text-ink-soft leading-relaxed">{{ $text }}</p>
-                        <a href="{{ route('causes') }}" class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand group-hover:gap-3 transition-all">
+                        <a href="{{ route('programs') }}" class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand group-hover:gap-3 transition-all">
                             Learn More
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                         </a>
@@ -220,10 +241,10 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" data-reveal-group>
             @foreach([
-                ['Partner With Us', 'Organisations and brands amplifying impact together.', 'M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1.13a4 4 0 10-4-4 4 4 0 004 4zm0 0v6', 'contact'],
-                ['Donate', 'Every naira becomes meals, supplies, and hope.', 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z', 'donate'],
+                ['Partner With Us', 'Organizations and institutions amplifying impact together.', 'M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1.13a4 4 0 10-4-4 4 4 0 004 4zm0 0v6', 'get-involved'],
+                ['Donate', 'Every gift becomes healthcare, education, food and hope.', 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z', 'donate'],
                 ['Sponsor a Child', 'Carry one child\'s feeding and schooling for a term.', 'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z', 'donate'],
-                ['Volunteer', 'Bring your hands and heart to the next outreach.', 'M7 11.5a4.5 4.5 0 109 0 4.5 4.5 0 00-9 0zM4 21v-2a5 5 0 015-5h6a5 5 0 015 5v2', 'contact'],
+                ['Volunteer', 'Give your time, knowledge and skills to our charitable activities.', 'M7 11.5a4.5 4.5 0 109 0 4.5 4.5 0 00-9 0zM4 21v-2a5 5 0 015-5h6a5 5 0 015 5v2', 'get-involved'],
             ] as [$title, $text, $path, $dest])
                 <div class="group bg-white rounded-3xl p-7 text-center shadow-warm hover:shadow-lift transition-all duration-500 hover:-translate-y-2" data-reveal="scale">
                     <div class="w-16 h-16 mx-auto rounded-full bg-brand-soft group-hover:bg-brand flex items-center justify-center transition-colors duration-500">
@@ -321,7 +342,7 @@
     <div class="marquee-track items-center gap-0">
         @for($i = 0; $i < 2; $i++)
             <div class="flex items-center shrink-0">
-                @foreach(['Feed a Child', 'Let Love Lead', 'Educate the Future', 'Hope for Widows', 'For the Love of Humanity', 'No Child Hungry'] as $word)
+                @foreach(['Restoring Hope', 'Let Love Lead', 'Healthcare for All', 'Education for Every Child', 'For the Love of Humanity', 'Building a Better Future'] as $word)
                     <span class="text-white font-extrabold uppercase tracking-wider text-lg sm:text-xl px-6 whitespace-nowrap">{{ $word }}</span>
                     <svg class="w-5 h-5 text-gold shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                 @endforeach

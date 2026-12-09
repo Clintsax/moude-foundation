@@ -80,4 +80,38 @@ class PageController extends Controller
             'causes' => Cause::active()->get(),
         ]);
     }
+
+    public function programs()
+    {
+        return view('public.programs', [
+            'campaigns' => Cause::active()->take(3)->get(),
+        ]);
+    }
+
+    public function leadership()
+    {
+        return view('public.leadership', [
+            'members' => \App\Models\TeamMember::where('active', true)->orderBy('order')->get(),
+        ]);
+    }
+
+    public function getInvolved()
+    {
+        return view('public.get-involved');
+    }
+
+    public function faq()
+    {
+        return view('public.faq');
+    }
+
+    public function privacy()
+    {
+        return view('public.privacy');
+    }
+
+    public function terms()
+    {
+        return view('public.terms');
+    }
 }

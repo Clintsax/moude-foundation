@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', $site->get('site_name', 'Michael Onuigweudeh Foundation'))</title>
-    <meta name="description" content="@yield('meta_description', 'Michael Onuigweudeh Foundation, Inc. — humanitarian support for families and children in need globally. We feed hungry children, support education, and care for widows and families. For the love of humanity… let love lead.')">
+    <title>@yield('title', $site->get('site_name', 'Michael Onuigweude Foundation'))</title>
+    <meta name="description" content="@yield('meta_description', 'Michael Onuigweude Foundation Inc. — humanitarian support for families and children in need globally. We feed hungry children, support education, and care for widows and families. For the love of humanity… let love lead.')">
     <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,11 +48,11 @@
     <header class="site-header sticky top-0 z-50 bg-white/95 backdrop-blur-md">
         <div class="header-inner max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between py-4">
             <a href="{{ route('home') }}" class="flex items-center shrink-0">
-                <img src="{{ asset('images/logo.png') }}" alt="{{ $site->get('site_name', 'Michael Onuigweudeh Foundation') }}" class="h-11 sm:h-13 w-auto">
+                <img src="{{ asset('images/logo.png') }}" alt="{{ $site->get('site_name', 'Michael Onuigweude Foundation') }}" class="h-11 sm:h-13 w-auto">
             </a>
 
-            <nav class="hidden lg:flex items-center gap-8 text-[13px] font-semibold uppercase tracking-wider">
-                @php $nav = [['home', 'Home'], ['about', 'About Us'], ['causes', 'Causes'], ['gallery', 'Gallery'], ['events', 'Events'], ['contact', 'Contact']]; @endphp
+            <nav class="hidden lg:flex items-center gap-5 xl:gap-7 text-[12px] xl:text-[13px] font-semibold uppercase tracking-wider">
+                @php $nav = [['home', 'Home'], ['about', 'About Us'], ['programs', 'Programs'], ['leadership', 'Leadership'], ['get-involved', 'Get Involved'], ['gallery', 'Gallery'], ['contact', 'Contact']]; @endphp
                 @foreach($nav as [$routeName, $label])
                     <a href="{{ route($routeName) }}" class="relative py-1 transition-colors {{ request()->routeIs($routeName . '*') ? 'text-brand' : 'text-ink hover:text-brand' }}">
                         {{ $label }}
@@ -85,7 +85,7 @@
             </button>
         </div>
         <nav class="flex flex-col p-5 gap-1 text-sm font-semibold uppercase tracking-wider">
-            @foreach([['home', 'Home'], ['about', 'About Us'], ['causes', 'Causes'], ['gallery', 'Gallery'], ['events', 'Events'], ['contact', 'Contact']] as [$routeName, $label])
+            @foreach([['home', 'Home'], ['about', 'About Us'], ['programs', 'Programs'], ['leadership', 'Leadership'], ['get-involved', 'Get Involved'], ['causes', 'Campaigns'], ['gallery', 'Gallery'], ['events', 'Events'], ['faq', 'FAQ'], ['contact', 'Contact']] as [$routeName, $label])
                 <a href="{{ route($routeName) }}" class="px-4 py-3.5 rounded-xl transition-colors {{ request()->routeIs($routeName . '*') ? 'bg-brand-soft text-brand' : 'text-ink hover:bg-cream' }}">{{ $label }}</a>
             @endforeach
         </nav>
@@ -125,11 +125,11 @@
                         <img src="{{ asset('images/logo.png') }}" alt="{{ $site->get('site_name') }}" class="h-10 w-auto">
                     </div>
                     <p class="text-sm font-semibold text-white/90 leading-relaxed">{{ $site->get('site_tagline', 'Humanitarian Support for Families and Children in Need Globally') }}.</p>
-                    <p class="text-sm leading-relaxed mt-3">Feeding hungry children, supporting education, and caring for widows and families across our communities. For the love of humanity… let love lead.</p>
+                    <p class="text-sm leading-relaxed mt-3">Supporting vulnerable individuals, families and underserved communities through healthcare, education, basic necessities and humanitarian relief. For the love of humanity… let love lead.</p>
                     <div class="flex items-center gap-3 mt-5">
                         <a href="{{ $site->get('social_facebook', '#') }}" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand transition-colors"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.5-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 2.89h-2.33v6.99A10 10 0 0022 12z"/></svg></a>
                         <a href="{{ $site->get('social_instagram', '#') }}" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand transition-colors"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 7a5 5 0 100 10 5 5 0 000-10zm0 8.25a3.25 3.25 0 110-6.5 3.25 3.25 0 010 6.5zm5.2-9.65a1.17 1.17 0 100 2.34 1.17 1.17 0 000-2.34z"/></svg></a>
-                        <a href="{{ $site->get('social_twitter', '#') }}" aria-label="Twitter" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand transition-colors"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.9 2.1h3.68l-8.04 9.19L24 23.9h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 2.1h7.6l5.24 6.93L18.9 2.1zm-1.29 19.6h2.04L6.49 4.15H4.3l13.31 17.55z"/></svg></a>
+                        <a href="{{ $site->get('social_linkedin', '#') }}" aria-label="LinkedIn" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand transition-colors"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 110-4.13 2.07 2.07 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
                         <a href="{{ $site->get('social_youtube', '#') }}" aria-label="YouTube" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand transition-colors"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 00-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 00.5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 002.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 002.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a>
                     </div>
                 </div>
@@ -137,7 +137,7 @@
                 <div>
                     <h4 class="text-white font-bold uppercase tracking-wider text-sm mb-5">Quick Links</h4>
                     <ul class="space-y-3 text-sm">
-                        @foreach([['home', 'Home'], ['about', 'About Us'], ['causes', 'Our Causes'], ['gallery', 'Gallery'], ['events', 'Events'], ['contact', 'Contact Us'], ['donate', 'Donate']] as [$routeName, $label])
+                        @foreach([['home', 'Home'], ['about', 'About Us'], ['programs', 'Our Programs'], ['get-involved', 'Get Involved'], ['causes', 'Campaigns'], ['events', 'Events'], ['faq', 'FAQ'], ['contact', 'Contact Us'], ['donate', 'Donate'], ['privacy', 'Privacy Policy'], ['terms', 'Terms & Conditions']] as [$routeName, $label])
                             <li><a href="{{ route($routeName) }}" class="hover:text-gold transition-colors inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand inline-block"></span>{{ $label }}</a></li>
                         @endforeach
                     </ul>
@@ -171,7 +171,7 @@
             </div>
 
             <div class="border-t border-white/10 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/50">
-                <p>&copy; {{ date('Y') }} {{ $site->get('site_name', 'Michael Onuigweudeh Foundation') }}. All rights reserved.</p>
+                <p>&copy; {{ date('Y') }} {{ $site->get('site_name', 'Michael Onuigweude Foundation') }}. All rights reserved.</p>
                 <p>For the love of humanity — <span class="text-gold font-semibold">let love lead</span>.</p>
             </div>
         </div>

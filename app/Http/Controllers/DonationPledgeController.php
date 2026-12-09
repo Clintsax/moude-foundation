@@ -18,6 +18,7 @@ class DonationPledgeController extends Controller
             'email' => ['required', 'email', 'max:255'],
             'phone' => ['nullable', 'string', 'max:50'],
             'amount' => ['nullable', 'numeric', 'min:0'],
+            'category' => ['nullable', 'string', 'max:120'],
             'message' => ['nullable', 'string', 'max:2000'],
         ]);
 
@@ -25,7 +26,7 @@ class DonationPledgeController extends Controller
 
         $this->notify(new NewDonationPledge($pledge));
 
-        $message = 'Thank you, ' . $pledge->name . '! Your pledge has been received. Please use the bank details above to complete your donation — every naira becomes meals, school supplies, and hope.';
+        $message = 'Thank you, ' . $pledge->name . '! Your pledge has been received. Please use the bank details above to complete your donation — every gift becomes healthcare, education, food and hope for those who need it most.';
 
         if ($request->expectsJson()) {
             return response()->json(['success' => true, 'name' => $pledge->name, 'message' => $message]);

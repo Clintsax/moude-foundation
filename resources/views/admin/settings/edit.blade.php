@@ -8,7 +8,7 @@
 
 {{-- Tabs --}}
 <div class="flex flex-wrap gap-2 mb-6">
-    @foreach(['general' => 'General', 'donations' => 'Donations & Bank', 'smtp' => 'SMTP Mail'] as $key => $label)
+    @foreach(['general' => 'General', 'impact' => 'Impact Stats', 'donations' => 'Donations & Bank', 'smtp' => 'SMTP Mail'] as $key => $label)
         <a href="{{ route('admin.settings.edit', ['tab' => $key]) }}" class="text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-full transition-colors {{ $tab === $key ? 'bg-brand text-white' : 'bg-white text-ink hover:bg-brand-soft' }}">{{ $label }}</a>
     @endforeach
 </div>
@@ -50,10 +50,21 @@
                 <input type="text" name="contact_address" value="{{ $values['contact_address'] }}" class="w-full bg-cream rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-brand/30">
             </div>
 
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">Operational Office (Nigeria)</label>
+                    <input type="text" name="office_nigeria" value="{{ $values['office_nigeria'] }}" class="w-full bg-cream rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-brand/30" placeholder="e.g. Lagos, Nigeria">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">Legal Registration (USA)</label>
+                    <input type="text" name="office_us" value="{{ $values['office_us'] }}" class="w-full bg-cream rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-brand/30" placeholder="e.g. Georgia, United States">
+                </div>
+            </div>
+
             <div class="border-t border-cream-dark pt-5">
                 <h3 class="font-extrabold text-ink text-sm mb-4">Social Links</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    @foreach(['social_facebook' => 'Facebook URL', 'social_instagram' => 'Instagram URL', 'social_twitter' => 'Twitter / X URL', 'social_youtube' => 'YouTube URL'] as $key => $label)
+                    @foreach(['social_facebook' => 'Facebook URL', 'social_instagram' => 'Instagram URL', 'social_linkedin' => 'LinkedIn URL', 'social_youtube' => 'YouTube URL'] as $key => $label)
                         <div>
                             <label class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">{{ $label }}</label>
                             <input type="text" name="{{ $key }}" value="{{ $values[$key] }}" class="w-full bg-cream rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-brand/30" placeholder="https://…">
@@ -67,6 +78,34 @@
     @endif
 
     {{-- ─── DONATIONS & BANK ─── --}}
+    @if($tab === 'impact')
+        <form action="{{ route('admin.settings.update') }}" method="POST" class="bg-white rounded-3xl shadow-sm p-7 max-w-2xl">
+            @csrf
+            <input type="hidden" name="group" value="impact">
+            <h3 class="font-extrabold text-ink mb-1">Impact Statistics</h3>
+            <p class="text-sm text-ink-soft mb-6">These numbers power the animated counters on the homepage. Update them as the foundation grows — accuracy builds trust.</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                @foreach([
+                    'stat_people_supported' => 'People Supported',
+                    'stat_students_assisted' => 'Students Assisted',
+                    'stat_healthcare_beneficiaries' => 'Healthcare Beneficiaries',
+                    'stat_families_reached' => 'Families Reached',
+                    'stat_communities_served' => 'Communities Served',
+                ] as $key => $label)
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">{{ $label }}</label>
+                        <input type="number" name="{{ $key }}" value="{{ $values[$key] }}" min="0" class="w-full bg-cream rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-brand/30">
+                    </div>
+                @endforeach
+            </div>
+
+            <button type="submit" class="mt-7 inline-flex items-center gap-2 bg-brand hover:bg-brand-dark text-white text-xs font-bold uppercase tracking-wider px-8 py-3.5 rounded-full transition-colors">
+                Save Impact Stats
+            </button>
+        </form>
+    @endif
+
     @if($tab === 'donations')
         <form action="{{ route('admin.settings.update') }}" method="POST" class="bg-white rounded-3xl shadow-sm p-6 sm:p-8 space-y-5">
             @csrf
@@ -168,7 +207,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">From Name</label>
-                        <input type="text" name="smtp_from_name" value="{{ $values['smtp_from_name'] }}" class="w-full bg-cream rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-brand/30" placeholder="Michael Onuigweudeh Foundation">
+                        <input type="text" name="smtp_from_name" value="{{ $values['smtp_from_name'] }}" class="w-full bg-cream rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-brand/30" placeholder="Michael Onuigweude Foundation">
                     </div>
                 </div>
 

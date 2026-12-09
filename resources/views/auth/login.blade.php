@@ -17,7 +17,7 @@
     <div class="relative w-full max-w-md">
         <div class="text-center mb-8">
             <div class="inline-block bg-white rounded-2xl p-4 shadow-lift">
-                <img src="{{ asset('images/logo.png') }}" alt="Michael Onuigweudeh Foundation" class="h-12 w-auto">
+                <img src="{{ asset('images/logo.png') }}" alt="Michael Onuigweude Foundation" class="h-12 w-auto">
             </div>
             <h1 class="mt-6 text-2xl font-extrabold text-white">Admin Panel</h1>
             <p class="mt-1 text-white/60 text-sm">Sign in to manage the foundation website</p>

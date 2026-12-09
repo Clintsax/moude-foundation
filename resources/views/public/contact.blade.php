@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Contact Us — ' . $site->get('site_name', 'Michael Onuigweudeh Foundation'))
+@section('title', 'Contact Us — ' . $site->get('site_name', 'Michael Onuigweude Foundation'))
 
 @section('content')
 
@@ -44,9 +44,24 @@
                 </div>
             @endforeach
 
-            <div class="bg-ink rounded-2xl p-6 text-center">
-                <p class="text-gold font-bold uppercase tracking-widest text-xs">For the love of humanity</p>
-                <p class="text-white text-xl font-extrabold mt-1">Let Love Lead</p>
+            <div class="bg-ink rounded-2xl p-6">
+                <p class="text-gold font-bold uppercase tracking-widest text-xs text-center">Two Homes, One Mission</p>
+                <div class="mt-4 space-y-3 text-sm">
+                    <div class="flex items-start gap-3">
+                        <svg class="w-4 h-4 mt-0.5 shrink-0 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <div>
+                            <p class="text-white font-bold">Operational Office</p>
+                            <p class="text-white/60">Nigeria — humanitarian programs across African communities</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <svg class="w-4 h-4 mt-0.5 shrink-0 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                        <div>
+                            <p class="text-white font-bold">Legal Registration</p>
+                            <p class="text-white/60">Georgia, United States — incorporation in progress</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -69,12 +84,20 @@
 
                 <div class="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                        <label for="name" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">Your Name *</label>
-                        <input type="text" id="name" name="name" value="{{ old('name') }}" required class="w-full bg-cream border-2 border-transparent focus:border-brand rounded-xl px-4 py-3.5 text-sm outline-none transition-colors" placeholder="e.g. Adaeze Okafor">
+                        <label for="name" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">Full Name *</label>
+                        <input type="text" id="name" name="name" value="{{ old('name') }}" required class="w-full bg-cream border-2 border-transparent focus:border-brand rounded-xl px-4 py-3.5 text-sm outline-none transition-colors" placeholder="Your full name">
                     </div>
                     <div>
                         <label for="email" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">Email Address *</label>
                         <input type="email" id="email" name="email" value="{{ old('email') }}" required class="w-full bg-cream border-2 border-transparent focus:border-brand rounded-xl px-4 py-3.5 text-sm outline-none transition-colors" placeholder="you@example.com">
+                    </div>
+                    <div>
+                        <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">Phone Number</label>
+                        <input type="text" id="phone" name="phone" value="{{ old('phone') }}" class="w-full bg-cream border-2 border-transparent focus:border-brand rounded-xl px-4 py-3.5 text-sm outline-none transition-colors" placeholder="+234 ...">
+                    </div>
+                    <div>
+                        <label for="country" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">Country</label>
+                        <input type="text" id="country" name="country" value="{{ old('country') }}" class="w-full bg-cream border-2 border-transparent focus:border-brand rounded-xl px-4 py-3.5 text-sm outline-none transition-colors" placeholder="e.g. Nigeria">
                     </div>
                 </div>
 

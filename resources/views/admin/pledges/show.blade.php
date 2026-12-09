@@ -36,6 +36,10 @@
                 <div class="text-[10px] font-bold uppercase tracking-wider text-ink-soft">Phone</div>
                 <p class="text-sm font-semibold text-ink">{{ $pledge->phone ?: '—' }}</p>
             </div>
+            <div class="bg-cream rounded-2xl p-4">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-ink-soft">Category</div>
+                <p class="text-sm font-semibold text-ink">{{ $pledge->category ?: 'General Foundation Support' }}</p>
+            </div>
         </div>
 
         @if($pledge->message)

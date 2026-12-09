@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Events — ' . $site->get('site_name', 'Michael Onuigweudeh Foundation'))
+@section('title', 'Events — ' . $site->get('site_name', 'Michael Onuigweude Foundation'))
 
 @section('content')
 
@@ -53,7 +53,7 @@
     <div class="relative max-w-3xl mx-auto px-4 sm:px-6 text-center" data-reveal="scale">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white text-balance">Want to Serve at the Next Outreach?</h2>
         <p class="mt-3 text-white/85 leading-relaxed">Bring your hands, your heart, and a few hours of your time. We promise you will leave with more than you gave.</p>
-        <a href="{{ route('contact') }}" class="mt-7 inline-flex items-center gap-2 bg-white text-brand hover:bg-cream text-sm font-bold uppercase tracking-wider px-8 py-4 rounded-full transition-all hover:scale-105 shadow-lift">
+        <a href="{{ route('get-involved') }}" class="mt-7 inline-flex items-center gap-2 bg-white text-brand hover:bg-cream text-sm font-bold uppercase tracking-wider px-8 py-4 rounded-full transition-all hover:scale-105 shadow-lift">
             Become a Volunteer
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
         </a>

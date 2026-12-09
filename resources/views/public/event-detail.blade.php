@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $event->title . ' — ' . $site->get('site_name', 'Michael Onuigweudeh Foundation'))
+@section('title', $event->title . ' — ' . $site->get('site_name', 'Michael Onuigweude Foundation'))
 
 @section('content')
 

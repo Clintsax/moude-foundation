@@ -1,29 +1,29 @@
 @extends('layouts.app')
 
-@section('title', 'Our Causes — ' . $site->get('site_name', 'Michael Onuigweudeh Foundation'))
+@section('title', 'Campaigns — ' . $site->get('site_name', 'Michael Onuigweude Foundation'))
 
 @section('content')
 
 @include('partials.page-banner', [
-    'title' => 'Our Causes',
-    'subtitle' => 'Real programs with real faces. Choose where your kindness goes to work.',
+    'title' => 'Our Campaigns',
+    'subtitle' => 'Focused fundraising campaigns under our four program areas — targeted appeals for specific, urgent needs.',
     'image' => 'images/gallery/photo-15.jpg',
 ])
 
 <section class="py-20 lg:py-28 bg-cream">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         @include('partials.section-heading', [
-            'eyebrow' => 'Every Gift Counts',
-            'title' => 'Causes That Need',
+            'eyebrow' => 'Active Campaigns',
+            'title' => 'Targeted Appeals That Need',
             'accent' => 'Your Kindness Today',
-            'subtext' => 'Each cause is a promise we have made to our community. Help us keep them all.',
+            'subtext' => 'Alongside our standing programs, these focused campaigns direct support to specific needs. Each one is a promise we have made — help us keep them all.',
         ])
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" data-reveal-group>
             @forelse($causes as $cause)
                 <div data-reveal="up">@include('partials.cause-card', ['cause' => $cause])</div>
             @empty
-                <p class="col-span-full text-center text-ink-soft">Causes will be published here soon.</p>
+                <p class="col-span-full text-center text-ink-soft">Campaigns will be published here soon.</p>
             @endforelse
         </div>
     </div>

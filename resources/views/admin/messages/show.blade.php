@@ -28,6 +28,14 @@
                 <div class="text-[10px] font-bold uppercase tracking-wider text-ink-soft">Subject</div>
                 <p class="text-sm font-semibold text-ink">{{ $message->subject ?: '—' }}</p>
             </div>
+            <div class="bg-cream rounded-2xl p-4">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-ink-soft">Phone</div>
+                <p class="text-sm font-semibold text-ink">{{ $message->phone ?: '—' }}</p>
+            </div>
+            <div class="bg-cream rounded-2xl p-4">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-ink-soft">Country</div>
+                <p class="text-sm font-semibold text-ink">{{ $message->country ?: '—' }}</p>
+            </div>
         </div>
 
         <div class="mt-4 bg-cream rounded-2xl p-5">

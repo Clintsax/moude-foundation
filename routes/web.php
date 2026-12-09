@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\PledgeController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\SubscriberController as AdminSubscriberController;
+use App\Http\Controllers\Admin\TeamMemberController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DonationPledgeController;
@@ -25,6 +26,12 @@ Route::get('/causes/{slug}', [PageController::class, 'causeDetail'])->name('caus
 Route::get('/gallery', [PageController::class, 'gallery'])->name('gallery');
 Route::get('/events', [PageController::class, 'events'])->name('events');
 Route::get('/events/{slug}', [PageController::class, 'eventDetail'])->name('events.show');
+Route::get('/programs', [PageController::class, 'programs'])->name('programs');
+Route::get('/leadership', [PageController::class, 'leadership'])->name('leadership');
+Route::get('/get-involved', [PageController::class, 'getInvolved'])->name('get-involved');
+Route::get('/faq', [PageController::class, 'faq'])->name('faq');
+Route::get('/privacy-policy', [PageController::class, 'privacy'])->name('privacy');
+Route::get('/terms', [PageController::class, 'terms'])->name('terms');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 Route::get('/donate', [PageController::class, 'donate'])->name('donate');
 
@@ -45,6 +52,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::resource('slides', HeroSlideController::class)->except(['show']);
     Route::resource('causes', AdminCauseController::class)->except(['show']);
     Route::resource('events', AdminEventController::class)->except(['show']);
+    Route::resource('team', TeamMemberController::class)->except(['show'])->parameters(['team' => 'team']);
 
     Route::get('gallery', [AdminGalleryController::class, 'index'])->name('gallery.index');
     Route::post('gallery', [AdminGalleryController::class, 'store'])->name('gallery.store');

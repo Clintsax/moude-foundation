@@ -29,6 +29,9 @@
                         <td class="px-6 py-4">
                             <p class="font-bold text-ink">{{ $pledge->name }}</p>
                             <p class="text-xs text-ink-soft">{{ $pledge->email }}</p>
+                            @if($pledge->category)
+                                <span class="mt-1 inline-block bg-brand-soft text-brand text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">{{ $pledge->category }}</span>
+                            @endif
                         </td>
                         <td class="px-6 py-4 font-extrabold text-brand">{{ $pledge->amount ? '₦' . number_format((float) $pledge->amount) : '—' }}</td>
                         <td class="px-6 py-4">
