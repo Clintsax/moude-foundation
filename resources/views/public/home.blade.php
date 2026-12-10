@@ -21,7 +21,7 @@
                 <div class="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent"></div>
             </div>
 
-            <div class="relative h-full max-w-7xl mx-auto px-4 sm:px-6 flex items-center pt-16 pb-24 sm:py-0">
+            <div class="relative h-full max-w-7xl mx-auto px-4 sm:px-6 flex items-center pt-16 sm:pt-0 pb-24">
                 <div class="max-w-2xl">
                     @if($slide->eyebrow)
                         <div class="hero-fade d1 inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-2 mb-6">
@@ -81,7 +81,7 @@
 </section>
 
 {{-- ═══════════ IMPACT STATS ═══════════ --}}
-<section class="relative z-20 -mt-10 lg:-mt-16 pb-4">
+<section class="stats-overlap relative z-20 -mt-10 lg:-mt-16 pb-4">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-5" data-reveal-group>
             @foreach([

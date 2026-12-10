@@ -274,3 +274,12 @@ html, body {
         opacity 150ms 150ms ease-in;
     transform: translate3d(0, 0, 0);
 }
+
+/* ─── Short viewports: drop the stats/hero overlap ─────────────
+   The overlap is decorative; when viewport height is scarce the
+   stacked cards would cover the hero CTA buttons. */
+@media (max-height: 720px) and (min-width: 640px) {
+    .stats-overlap {
+        margin-top: 0 !important;
+    }
+}
