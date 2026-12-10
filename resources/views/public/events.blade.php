@@ -7,7 +7,7 @@
 @include('partials.page-banner', [
     'title' => 'Our Events',
     'subtitle' => 'Outreaches where love shows up in person — meals served, backpacks delivered, communities embraced.',
-    'image' => 'images/gallery/photo-16.jpg',
+    'image' => 'images/gallery/photo-37.jpg',
 ])
 
 {{-- Upcoming --}}

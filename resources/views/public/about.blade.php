@@ -7,7 +7,7 @@
 @include('partials.page-banner', [
     'title' => 'About Us',
     'subtitle' => 'A charitable institution built on compassion, integrity and respect for human dignity.',
-    'image' => 'images/gallery/photo-16.jpg',
+    'image' => 'images/gallery/photo-28.jpg',
 ])
 
 {{-- ═══════════ WHO WE ARE ═══════════ --}}

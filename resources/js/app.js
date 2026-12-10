@@ -143,14 +143,23 @@ function initHeroSlider() {
     let timer = null;
     const interval = 7000;
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     function activate(index) {
         slides.forEach((slide, i) => {
             const img = slide.querySelector('.hero-img');
+            const video = slide.querySelector('[data-hero-video]');
             slide.classList.toggle('active', i === index);
             slide.style.opacity = i === index ? '1' : '0';
             slide.style.zIndex = i === index ? '2' : '1';
 
-            if (img) {
+            if (video) {
+                if (i === index && !reducedMotion) {
+                    video.play().catch(() => {});
+                } else {
+                    video.pause();
+                }
+            } else if (img) {
                 img.style.animation = 'none';
                 if (i === index) {
                     void img.offsetWidth; // restart ken burns

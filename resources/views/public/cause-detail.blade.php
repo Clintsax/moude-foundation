@@ -7,7 +7,7 @@
 @include('partials.page-banner', [
     'title' => $cause->title,
     'subtitle' => $cause->excerpt,
-    'image' => str_starts_with($cause->image ?? '', 'images/') ? $cause->image : 'images/gallery/photo-15.jpg',
+    'image' => str_starts_with($cause->image ?? '', 'images/') ? $cause->image : 'images/gallery/photo-40.jpg',
     'crumb' => 'Causes',
 ])
 

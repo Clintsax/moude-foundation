@@ -7,7 +7,7 @@
 @include('partials.page-banner', [
     'title' => 'Donate',
     'subtitle' => $site->get('donate_intro', 'Your generosity can change a life — every contribution has the potential to make a meaningful difference.'),
-    'image' => 'images/gallery/photo-15.jpg',
+    'image' => 'images/gallery/photo-41.jpg',
 ])
 
 <section class="py-20 lg:py-28 bg-cream">

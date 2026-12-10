@@ -7,7 +7,7 @@
 @include('partials.page-banner', [
     'title' => 'Terms & Conditions',
     'subtitle' => 'The terms governing the use of this website.',
-    'image' => 'images/gallery/photo-04.jpg',
+    'image' => 'images/gallery/photo-29.jpg',
 ])
 
 <section class="py-20 lg:py-28 bg-white">

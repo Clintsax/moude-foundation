@@ -38,7 +38,7 @@ $programs = [
             'Support access to learning opportunities.',
             'Encourage academic development and lifelong learning.',
         ],
-        'image' => 'images/gallery/photo-06.jpg',
+        'image' => 'images/gallery/photo-23.jpg',
     ],
     [
         'letter' => 'C',
@@ -51,7 +51,7 @@ $programs = [
             'Support for vulnerable children and families.',
             'Community relief initiatives.',
         ],
-        'image' => 'images/gallery/photo-14.jpg',
+        'image' => 'images/gallery/photo-31.jpg',
     ],
     [
         'letter' => 'D',

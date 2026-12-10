@@ -14,6 +14,7 @@ class GalleryPhoto extends Model
         'feeding' => 'Feeding Program',
         'education' => 'Education Support',
         'outreach' => 'Community Outreach',
+        'welfare' => 'Welfare & Empowerment',
     ];
 
     public function imageUrl(): string

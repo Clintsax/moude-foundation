@@ -1,7 +1,7 @@
 {{-- Expects: $title, $subtitle (optional), $image (optional), $crumb (optional) --}}
 <section class="relative overflow-hidden bg-ink">
     <div class="absolute inset-0" data-parallax-section>
-        <img src="{{ asset($image ?? 'images/gallery/photo-19.jpg') }}" alt="" class="w-full h-full object-cover opacity-30 scale-110" data-parallax="0.12">
+        <img src="{{ asset($image ?? 'images/gallery/photo-39.jpg') }}" alt="" class="w-full h-full object-cover opacity-30 scale-110" data-parallax="0.12">
         <div class="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/60"></div>
     </div>
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-28">

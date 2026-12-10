@@ -7,7 +7,7 @@
 @include('partials.page-banner', [
     'title' => 'Leadership & Governance',
     'subtitle' => 'An international outlook, responsible leadership, and a shared vision of humanitarian service.',
-    'image' => 'images/gallery/photo-19.jpg',
+    'image' => 'images/gallery/photo-25.jpg',
 ])
 
 {{-- ═══════════ GOVERNANCE INTRO ═══════════ --}}

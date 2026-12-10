@@ -7,7 +7,7 @@
 @include('partials.page-banner', [
     'title' => 'Privacy Policy',
     'subtitle' => 'How we collect, use and protect the information you share with us.',
-    'image' => 'images/gallery/photo-02.jpg',
+    'image' => 'images/gallery/photo-35.jpg',
 ])
 
 <section class="py-20 lg:py-28 bg-white">

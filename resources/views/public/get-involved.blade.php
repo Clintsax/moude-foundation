@@ -7,7 +7,7 @@
 @include('partials.page-banner', [
     'title' => 'Get Involved',
     'subtitle' => 'Be part of the change — creating meaningful change requires collective effort.',
-    'image' => 'images/gallery/photo-13.jpg',
+    'image' => 'images/gallery/photo-48.jpg',
 ])
 
 {{-- ═══════════ INTRO ═══════════ --}}

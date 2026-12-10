@@ -9,7 +9,14 @@
     @foreach($slides as $slide)
         <div class="hero-slide absolute inset-0 transition-opacity duration-1000" style="opacity: 0;">
             <div class="absolute inset-0 overflow-hidden">
-                <img src="{{ $slide->imageUrl() }}" alt="" class="hero-img w-full h-full object-cover animate-kenburns">
+                @if($loop->first && file_exists(public_path('media/hero-outreach.mp4')))
+                    <video class="hero-img w-full h-full object-cover" autoplay muted loop playsinline disablepictureinpicture
+                           poster="{{ asset('media/hero-outreach-poster.jpg') }}" data-hero-video>
+                        <source src="{{ asset('media/hero-outreach.mp4') }}" type="video/mp4">
+                    </video>
+                @else
+                    <img src="{{ $slide->imageUrl() }}" alt="" class="hero-img w-full h-full object-cover animate-kenburns">
+                @endif
                 <div class="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/55 to-ink/20"></div>
                 <div class="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent"></div>
             </div>
@@ -106,7 +113,7 @@
         <div class="relative" data-reveal="left">
             <div class="grid grid-cols-2 gap-4">
                 <img src="{{ asset('images/gallery/photo-03.jpg') }}" alt="Children with new backpacks" class="rounded-3xl object-cover h-72 w-full shadow-lift mt-10">
-                <img src="{{ asset('images/gallery/photo-15.jpg') }}" alt="Children eating at feeding program" class="rounded-3xl object-cover h-72 w-full shadow-lift">
+                <img src="{{ asset('images/gallery/photo-38.jpg') }}" alt="Children eating at feeding program" class="rounded-3xl object-cover h-72 w-full shadow-lift">
             </div>
             <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 bg-white rounded-2xl shadow-lift px-6 py-4 flex items-center gap-4">
                 <div class="w-12 h-12 rounded-full bg-brand flex items-center justify-center animate-heartbeat">
@@ -291,7 +298,7 @@
 {{-- ═══════════ PARALLAX QUOTE BAND ═══════════ --}}
 <section class="relative py-28 lg:py-36 overflow-hidden" data-parallax-section>
     <div class="absolute inset-0">
-        <img src="{{ asset('images/gallery/photo-05.jpg') }}" alt="" class="w-full h-[130%] object-cover object-center -mt-[8%]" data-parallax="0.18">
+        <img src="{{ asset('images/gallery/photo-22.jpg') }}" alt="" class="w-full h-[130%] object-cover object-center -mt-[8%]" data-parallax="0.18">
         <div class="absolute inset-0 bg-ink/75"></div>
     </div>
     <div class="relative max-w-4xl mx-auto px-4 sm:px-6 text-center" data-reveal="blur">

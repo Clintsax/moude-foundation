@@ -22,3 +22,7 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# HyperFrames video projects (local-only, large assets)
+videos/
+

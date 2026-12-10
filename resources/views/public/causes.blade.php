@@ -7,7 +7,7 @@
 @include('partials.page-banner', [
     'title' => 'Our Campaigns',
     'subtitle' => 'Focused fundraising campaigns under our four program areas — targeted appeals for specific, urgent needs.',
-    'image' => 'images/gallery/photo-15.jpg',
+    'image' => 'images/gallery/photo-36.jpg',
 ])
 
 <section class="py-20 lg:py-28 bg-cream">

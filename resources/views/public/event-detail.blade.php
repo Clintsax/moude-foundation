@@ -7,7 +7,7 @@
 @include('partials.page-banner', [
     'title' => $event->title,
     'subtitle' => $event->excerpt,
-    'image' => str_starts_with($event->image ?? '', 'images/') ? $event->image : 'images/gallery/photo-16.jpg',
+    'image' => str_starts_with($event->image ?? '', 'images/') ? $event->image : 'images/gallery/photo-42.jpg',
     'crumb' => 'Events',
 ])
 
